@@ -3,6 +3,7 @@
 #include <vector>
 #include <pcap.h>
 #include <string>
+#include <map>
 
 class InterfaceManager {
 public: 

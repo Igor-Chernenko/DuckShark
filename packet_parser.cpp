@@ -10,11 +10,11 @@ ParsedPacket PacketParser::ParsePacket(RawPacket &raw_packet) {
 
 	std::copy(
 		raw_packet.byte_vec.begin(),
-		raw_packet.byte_vec.begin() + 5,
+		raw_packet.byte_vec.begin() + 6,
 		destination_mac_array.begin());
 	std::copy(
-		raw_packet.byte_vec.begin() + 5,
-		raw_packet.byte_vec.begin() + 11,
+		raw_packet.byte_vec.begin() + 6,
+		raw_packet.byte_vec.begin() + 12,
 		source_mac_array.begin());
 
 	Mac destintation_mac(destination_mac_array);

@@ -5,6 +5,6 @@
 
 class PacketParser {
 public:
-	ParsedPacket ParsePacket(RawPacket& raw_packet);
+	[[nodiscard]] ParsedPacket ParsePacket(RawPacket& raw_packet);
 	EtherType ParseEtherType(uint8_t first_byte, uint8_t second_byte);
 };

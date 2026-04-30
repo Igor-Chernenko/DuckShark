@@ -1,5 +1,6 @@
 #pragma once
 #include "capture_config.hpp"
+#include "packet_storage.hpp"
 #include <optional>
 #include <vector>
 
@@ -16,10 +17,12 @@ class CaptureSession {
 
 public:
 	explicit CaptureSession(CaptureConfig config);
-	std::optional<RawPacket> nextPacket();
-
+	[[nodiscard]] std::optional<RawPacket> NextPacket();
+	void AddPacket(ParsedPacket parsed_packet);
+	size_t GetCount() { return packet_count_; }
 
 private:
 	pcap_t* capture_handle_;
-	
+	PacketStorage parsed_packets_;
+	size_t packet_count_;
 };

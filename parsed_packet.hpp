@@ -15,7 +15,7 @@ struct Body {
 class ParsedPacket {
 public:
 	explicit ParsedPacket(EthernetHeader ethernet_header, Body body) : header_(ethernet_header), body_(body){};
-
+	const EthernetHeader& Header() const { return header_; }
 private:
 	EthernetHeader header_;
 	Body body_;
