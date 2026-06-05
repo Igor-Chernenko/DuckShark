@@ -9,6 +9,7 @@ A Windows C++ packet sniffer built as a learning project. Captures live network 
 - **TUI-style packet table** showing source/dest IPs, protocol, ports, and length
 - **Packet detail inspector** — select any captured packet by ID to view full header breakdown
 
+<img width="997" height="1350" alt="Screenshot 2026-06-05 120308" src="https://github.com/user-attachments/assets/300c03cf-6c0c-4c4f-936c-9b34c47f6b05" />
 
 ### Packet Flow
 
