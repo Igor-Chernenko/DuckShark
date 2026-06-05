@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -131,20 +131,37 @@
   <ItemGroup>
     <ClCompile Include="app.cpp" />
     <ClCompile Include="capture_session.cpp" />
+    <ClCompile Include="ethernet_parser.cpp" />
     <ClCompile Include="interface_manager.cpp" />
+    <ClCompile Include="ipv4_parser.cpp" />
     <ClCompile Include="mac.hpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="packet_detail_renderer.cpp" />
     <ClCompile Include="packet_parser.cpp" />
     <ClCompile Include="packet_storage.hpp" />
+    <ClCompile Include="packet_table_renderer.cpp" />
+    <ClCompile Include="tcp_parser.cpp" />
+    <ClCompile Include="udp_parser.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="app.hpp" />
     <ClInclude Include="capture_config.hpp" />
     <ClInclude Include="capture_session.hpp" />
+    <ClInclude Include="ethernet_header.hpp" />
+    <ClInclude Include="ethernet_parser.hpp" />
     <ClInclude Include="interface.hpp" />
     <ClInclude Include="interface_manager.hpp" />
+    <ClInclude Include="ipv4_header.hpp" />
+    <ClInclude Include="ipv4_parser.hpp" />
+    <ClInclude Include="packet_detail_renderer.hpp" />
     <ClInclude Include="packet_parser.hpp" />
+    <ClInclude Include="packet_summary.hpp" />
+    <ClInclude Include="packet_table_renderer.hpp" />
     <ClInclude Include="parsed_packet.hpp" />
+    <ClInclude Include="tcp_header.hpp" />
+    <ClInclude Include="tcp_parser.hpp" />
+    <ClInclude Include="udp_header.hpp" />
+    <ClInclude Include="udp_parser.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

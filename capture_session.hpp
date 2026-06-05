@@ -18,11 +18,20 @@ class CaptureSession {
 public:
 	explicit CaptureSession(CaptureConfig config);
 	[[nodiscard]] std::optional<RawPacket> NextPacket();
-	void AddPacket(ParsedPacket parsed_packet);
-	size_t GetCount() { return packet_count_; }
+
+	// Store a parsed packet and return its assigned ID
+	size_t AddPacket(ParsedPacket parsed_packet);
+
+	// Retrieve a stored packet by ID
+	const ParsedPacket& GetPacket(size_t id) const { return parsed_packets_.GetPacket(id); }
+
+	// Total number of captured packets
+	size_t GetCount() const { return parsed_packets_.Count(); }
+
+	// Read-only access to the full storage
+	const PacketStorage& GetStorage() const { return parsed_packets_; }
 
 private:
 	pcap_t* capture_handle_;
 	PacketStorage parsed_packets_;
-	size_t packet_count_;
 };

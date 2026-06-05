@@ -8,8 +8,6 @@ CaptureSession::CaptureSession(CaptureConfig config) {
         throw std::runtime_error("bad handle");
     }
     this->capture_handle_ = handle;
-
-    parsed_packets_ = PacketStorage{};
 }
 
 std::optional<RawPacket> CaptureSession::NextPacket() {
@@ -31,7 +29,6 @@ std::optional<RawPacket> CaptureSession::NextPacket() {
     return packet;
 }
 
-void CaptureSession::AddPacket(ParsedPacket parsed_packet) {
-    parsed_packets_.AddPacket(parsed_packet);
-    packet_count_++;
+size_t CaptureSession::AddPacket(ParsedPacket parsed_packet) {
+    return parsed_packets_.AddPacket(std::move(parsed_packet));
 }

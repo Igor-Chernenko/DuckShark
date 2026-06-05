@@ -3,12 +3,15 @@
 #include "capture_config.hpp"
 #include "capture_session.hpp"
 #include "packet_parser.hpp"
+#include "packet_table_renderer.hpp"
+#include "packet_detail_renderer.hpp"
 #include <iostream>
 #include <iomanip>
 #include <conio.h>
 #include <thread>
 #include <chrono>
 #include <optional>
+#include <string>
 #include "app.hpp"
 
 int App(){
@@ -34,18 +37,13 @@ int App(){
 	CaptureConfig config(interfaces[chosen_device].name());
 	CaptureSession session(config);
 
-
-	//start monitoring
-	std::cout << "Monitoring started ... press q to quit\n";
-	std::cout << "|" << std::setw(19) << "destination Mac";
-	std::cout << "|" << std::setw(19) << "Source Mac";
-	std::cout << "|" << std::setw(19) << "EtherType" << "|\n";
-
-	std::cout << "|" << std::setw(19) << std::setfill('-') << "";
-	std::cout << "|" << std::setw(19) << std::setfill('-') << "";
-	std::cout << "|" << std::setw(19) << std::setfill('-') << "" << "|\n" << std::setfill(' ');
+	//start monitoring — display the TUI packet table
+	std::cout << "\nMonitoring started ... press 'q' to quit\n\n";
 
 	PacketParser parser;
+	PacketTableRenderer table_renderer;
+	table_renderer.PrintHeader();
+
 	while (true) {
 		if (_kbhit()) {
 			char key = _getch();
@@ -59,43 +57,44 @@ int App(){
 			ParsedPacket new_parsed_packet = parser.ParsePacket(new_raw_packet.value());
 			session.AddPacket(new_parsed_packet);
 
-			EthernetHeader header = new_parsed_packet.Header();
-
-			std::string ethertype_string;
-			switch (header.ether_type) {
-				case EtherType::UnknownType:
-					ethertype_string = "unkown";
-					break;
-				case EtherType::ARP:
-					ethertype_string = "ARP";
-					break;
-				case EtherType::IPv4:
-					ethertype_string = "IPv4";
-					break;
-				case EtherType::IPv6:
-					ethertype_string = "IPv6";
-					break;
-			}
-
-			std::cout << "|" << std::setw(19) << header.dest_mac.GetMacString();
-			std::cout << "|" << std::setw(19) << header.source_mac.GetMacString();
-			std::cout << "|" << std::setw(19) << ethertype_string << "|\n";
-
-		}
-		else {
-			std::cout << "no value, probably timeout\n";
+			// Display the packet as a row in the live table
+			PacketSummary summary = session.GetPacket(session.GetCount() - 1).Summary();
+			table_renderer.PrintRow(summary);
 		}
 
 		std::this_thread::sleep_for(std::chrono::milliseconds(100));
 	}
-	return 0;
 
-
-	//provide stats and packets
-
-
+	//provide stats
+	std::cout << "\nCaptured " << session.GetCount() << " packets.\n";
 
 	//Enter packet ID to get more information about a packet
+	PacketDetailRenderer detail_renderer;
+	std::string input;
 
+	while (true) {
+		std::cout << "\nEnter packet ID for details (or 'q' to quit): ";
+		std::cin >> input;
 
+		if (input == "q" || input == "Q") {
+			break;
+		}
+
+		try {
+			size_t packet_id = std::stoull(input);
+			auto maybe_packet = session.GetStorage().TryGetPacket(packet_id);
+			if (maybe_packet.has_value()) {
+				detail_renderer.PrintDetail(maybe_packet->get());
+			}
+			else {
+				std::cout << "No packet with ID " << packet_id
+				          << ". Valid range: 0-" << session.GetCount() - 1 << "\n";
+			}
+		}
+		catch (const std::exception&) {
+			std::cout << "Invalid input. Enter a number or 'q'.\n";
+		}
+	}
+
+	return 0;
 }

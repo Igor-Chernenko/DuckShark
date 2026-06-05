@@ -1,4 +1,23 @@
+# Visual Studio
 .vs/
 x64/
 Debug/
+Release/
 *.user
+*.suo
+*.ncb
+*.sdf
+*.opensdf
+*.aps
+
+# Build outputs
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.log
+*.tlog/
+
+# OS files
+Thumbs.db
+Desktop.ini
